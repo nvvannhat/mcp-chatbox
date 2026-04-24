@@ -1,0 +1,36 @@
+<h1 ><span class="flicker">🤖</span> <span class="gradient-text">Hi there!</span></h1>
+      <p class="gradient-text">I’m your AI assistant, here to help you anytime.🎉</p>
+        <span style="font-size: small; font-family: monospace;">AI can make mistakes, please double-check important information.</span>
+      <br /><br />
+
+<div #chatWindow class="chat-window">
+  @for (msg of messages; track $index) {
+    @if (msg.sender === 'Me') {
+    <div class="message user-msg">
+      {{ msg.text }} <strong>:👤</strong>
+    </div>
+    } @else {
+    <div class="message bot-msg ">
+        <strong>🤖:</strong><div #aiResult class="ai-result" [innerHTML]="msg.text"></div>
+      </div>
+    }
+  }
+
+
+
+  @if (isThinking) {
+  <div style="display: flex;">
+    🤖<div class="typing-indicator">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  }
+
+
+</div>
+
+<div class="input-container chat-input">
+  <input style="width: 1000px; padding: 5px;" (keydown.enter)="sendMessage()" [(ngModel)]="newMessage" placeholder="Type a message..." >
+  <button (click)="sendMessage()" class="modern-btn">Send</button>
+  <button (click)="clearChat()" class="modern-btn clear">Clear chat</button>
+</div>

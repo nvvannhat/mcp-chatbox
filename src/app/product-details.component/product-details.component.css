@@ -1,0 +1,22 @@
+.product-details {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-details img {
+    display: block;
+    width: 600px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 4px;
+}
+
+.product-details img:hover {
+    transform: scale(1.05);
+    transition: transform 0.5s ease;
+}
+

@@ -1,0 +1,107 @@
+/* You can add global styles to this file, and also import other style files */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;       /* full height */
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;  /* ensure body fills viewport */
+}
+
+
+
+main {
+  flex: 1; /* expands to fill remaining space */
+}
+
+
+
+.gradient-text {
+    font-weight: bold;
+    background: linear-gradient(135deg, #6a11cb 0%, #d6bab2 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    /* for Safari/Chrome */
+    -webkit-text-fill-color: transparent;
+}
+
+
+.flicker {
+    font-size: 64px;
+    animation: flicker 5s infinite;
+}
+
+@keyframes flicker {
+    0% {
+        opacity: 1;
+    }
+
+    20% {
+        opacity: 0.4;
+    }
+
+    40% {
+        opacity: 0.8;
+    }
+
+    60% {
+        opacity: 0.2;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.7;
+    }
+}
+
+.app-btn,
+.app-link {
+    display: inline-block;
+    margin: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.app-btn:hover {
+    opacity: 0.8;
+}
+
+.app-btn.green {
+    background-color: #5abc84;
+    color: #fff;
+}
+
+
+.app-btn.white {
+    color: #5abc84;
+    background-color: #fff;
+    border: #5abc84 1px solid;
+}
+
+.app-footer {
+    background: linear-gradient(180deg, #c3ddc800 0%, #c7e3d2c9 100%);
+    color: #fff;
+    padding: 40px;
+    margin-top: 50px;
+}
+
+.footer-content a {
+    color: #f4693f;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.footer-content a:hover {
+    text-decoration: underline;
+}

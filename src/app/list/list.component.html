@@ -1,0 +1,55 @@
+<div class="list">
+    @for (item of products$ | async; track $index) {
+    <div class="card">
+        <img [routerLink]="['/product-details', item.id]" [src]="item.imageUrl" alt="{{item.name}}">
+        <h3 [routerLink]="['/product-details', item.id]">{{item.name}}</h3>
+        <p>{{item.price | currency}}</p>
+        <button class="app-btn green" (click)="add(item)">Add to Cart</button>
+    </div>
+    }
+
+    <div routerLink="/cart" class="cart-icon">
+        🛒 <span class="cart-badge">{{ cartItemsCount }}</span>
+
+
+    </div>
+
+    <div class="suggestions-section">
+      <div class="pill-group">
+        @for (item of [
+          { title: 'Find nearby restaurants' },
+          { title: 'List all restaurants' },
+          { title: 'Check available restaurants' },
+        ]; track item.title) {
+          <a
+            class="pill"
+            target="_blank"
+            rel="noopener"
+          >
+            <span>{{ item.title }}</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="14"
+              viewBox="0 -960 960 960"
+              width="14"
+              fill="currentColor"
+            >
+              <path
+                d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z"
+              />
+            </svg>
+          </a>
+        }
+       <div (click)="toggleChat()"><span title="Ask AI" class="chat-icon">🤖</span></div>
+      </div>
+    </div>
+</div>
+
+@if (chatVisible) {
+<div class="chat-modal-overlay" (click)="toggleChat()">
+  <div class="chat-modal" (click)="$event.stopPropagation()">
+    <button class="chat-close" (click)="toggleChat()">✕</button>
+    <app-chat></app-chat>
+  </div>
+</div>
+}

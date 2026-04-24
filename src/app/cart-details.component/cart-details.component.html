@@ -1,0 +1,61 @@
+<div class="cart-container">
+    @if (currentStep === 'cart') {
+    <h3>Your Cart</h3>
+    <div class="slider">
+        <div class="slide cart" [class.active]="currentStep === 'cart'">
+            @if (this.cart().length === 0) {
+            <div style="margin: 0 auto; width: fit-content;">
+                <p>Your cart is empty.</p>
+            </div>
+
+            } @else {
+            <button style="position: absolute;
+    right: 20px;
+    top: 50px;
+    left: auto;" class="clear-cart-btn" (click)="clearCart()">Clear All</button>
+            }
+
+
+            <h4 class="cart-total">Total: {{ total | currency }}</h4>
+            <div class="cart-items">
+                @for (item of cart(); track item.id) {
+                <div class="cart-item">
+                    <!-- Product image -->
+                    <img [routerLink]="['/product-details', item.id]" width="200px" [src]="item.imageUrl"
+                        alt="{{ item.name }}" class="item-image" />
+
+                    <!-- Product details -->
+                    <div class="item-details">
+                        <span [routerLink]="['/product-details', item.id]" class="item-name">{{ item.name }}</span>
+                        <span class="item-price">{{ item.price | currency }}</span>
+                    </div>
+
+                    <!-- Quantity controls -->
+                    <div class="item-quantity">
+                        <button class="edit-btn down" (click)="decreaseQuantity(item)">−</button>
+                        <input style="margin: 10px; width: 50px;" type="number" min="1"
+                            (input)="quantityChanged(item.id, $event)" [value]="item.quantity" />
+                        <button class="edit-btn" (click)="increaseQuantity(item)">+</button>
+                        <div style="color: red; font-size: small; position: absolute;">{{ item.errorMsg }}</div>
+                    </div>
+
+                    <!-- Delete button -->
+                    <button class="delete-btn red" (click)="removeItem(item)">✕</button>
+                </div>
+                }
+            </div>
+
+            <h4 class="cart-total">Total: {{ total | currency }}</h4>
+            @if (this.cart().length > 0 && !hasError()) {
+            <button class="checkout-btn" (click)="goToShipping()">Next</button>
+            }
+            <button class="checkout-btn back" [routerLink]="'/'">Back to list</button>
+        </div>
+    </div>
+    } @else if (currentStep === 'shipping') {
+    <div class="slide shipping" [class.active]="currentStep === 'shipping'">
+        <h2>Shipping Info</h2>
+        <button (click)="backToCart()">Back</button>
+    </div>
+    }
+</div>

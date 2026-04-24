@@ -1,0 +1,13 @@
+
+<div class="product-details">
+    @if (item) {
+    <img [src]="item.imageUrl" alt="{{item.name}}">
+    <h2>{{item.name}}</h2>
+    <p>{{item.description}}</p>
+    <p>{{item.price | currency}}</p>
+    <button class="app-btn green" (click)="add(item)">Add to Cart</button>
+    } @else {
+    <p>Product not found</p>
+    }
+    <button class="app-btn white" (click)="back()">Back to list</button>
+</div>

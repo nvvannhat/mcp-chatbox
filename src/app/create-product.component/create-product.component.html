@@ -1,0 +1,20 @@
+<h2>Create Product</h2>
+    <form (ngSubmit)="createProduct()">
+      <label>Name:</label>
+      <input [(ngModel)]="name" name="name" required>
+      <br>
+
+      <label>Description:</label>
+      <input [(ngModel)]="description" name="description">
+      <br>
+
+      <label>Price:</label>
+      <input type="number" [(ngModel)]="price" name="price" required>
+      <br>
+
+      <label>Image URL:</label>
+      <input [(ngModel)]="imageUrl" name="imageUrl">
+      <br>
+
+      <button type="submit">Add Product</button>
+    </form>
