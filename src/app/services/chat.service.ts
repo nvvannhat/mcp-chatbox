@@ -7,7 +7,7 @@ import { Observable, of } from 'rxjs';
 })
 export class ChatService {
   private apiUrl = 'https://localhost:7207'; // MCP server endpoint
-  private apiKey = 'AIzaSyBQ7LVz3pnD_PToBo4YtgOUVgXeQq6uXU4'; // Your Google API key
+  private apiKey = ''; // Your Google API key
   private cx = '963b7bc92951c4138'; // Your Custom Search Engine ID
   private baseUrl = 'https://www.googleapis.com/customsearch/v1';
 
